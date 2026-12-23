@@ -1,0 +1,79 @@
+name: steam-giveaways
+
+x-app: &app
+  build: .
+  image: steam-giveaways:local
+  env_file: .env
+
+x-app-depends: &app-depends
+  db:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  asf:
+    condition: service_started
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_pg}
+      POSTGRES_DB: ${POSTGRES_DB:-steam_giveaways}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  asf-init:
+    <<: *app
+    restart: "no"
+    # volume создаётся от root; права на файлы затем выправляет стартовый скрипт ASF
+    user: "0:0"
+    command: ["python", "asf/init_config.py"]
+    volumes:
+      - asf_config:/app/config
+
+  asf:
+    image: justarchi/archisteamfarm:latest
+    restart: unless-stopped
+    environment:
+      ASF_CRYPTKEY: ${ASF_CRYPTKEY:-}
+    volumes:
+      - asf_config:/app/config
+    depends_on:
+      asf-init:
+        condition: service_completed_successfully
+
+  api:
+    <<: *app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on: *app-depends
+
+  worker:
+    <<: *app
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker"]
+    # даём закончить текущий забор
+    stop_grace_period: 60s
+    depends_on: *app-depends
+
+volumes:
+  pg_data:
+  asf_config:

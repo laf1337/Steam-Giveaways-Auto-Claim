@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Раздачи Steam</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2">
+  <script src="/static/i18n.js?v=2" defer></script>
+  <script src="/static/app.js?v=2" defer></script>
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <div class="section-head">
+      <h1>Раздачи Steam</h1>
+      <button type="button" class="quiet lang">EN</button>
+    </div>
+    <form id="login-form">
+      <label for="api-key">API-ключ</label>
+      <input id="api-key" type="password" autocomplete="current-password" required>
+      <p class="hint">Значение API_KEY из файла .env на сервере.</p>
+      <button class="primary">Войти</button>
+      <p id="login-error" class="error-text" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Раздачи Steam</h1>
+      <nav aria-label="Разделы">
+        <button data-tab="pending">Ожидают <span id="pending-count" class="count" hidden></span></button>
+        <button data-tab="giveaways">Раздачи</button>
+        <button data-tab="accounts">Аккаунты</button>
+        <button data-tab="system">Сканы и статистика</button>
+      </nav>
+      <button type="button" class="quiet lang">EN</button>
+      <button id="logout" class="quiet">Выйти</button>
+    </header>
+
+    <main>
+      <section id="pending" aria-labelledby="pending-title">
+        <div class="section-head">
+          <h2 id="pending-title">Ожидают подтверждения</h2>
+          <button id="confirm-all" class="primary" hidden>Забрать все</button>
+        </div>
+        <div id="pending-list" class="list"></div>
+      </section>
+
+      <section id="giveaways" aria-labelledby="giveaways-title" hidden>
+        <div class="section-head">
+          <h2 id="giveaways-title">Раздачи</h2>
+          <div class="filters">
+            <label>Состояние
+              <select id="filter-status">
+                <option value="active">Активные</option>
+                <option value="ended">Завершённые</option>
+              </select>
+            </label>
+            <label>Тип
+              <select id="filter-kind">
+                <option value="">Все</option>
+                <option value="game">game</option>
+                <option value="dlc">dlc</option>
+                <option value="other">other</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="giveaway-list" class="list"></div>
+        <div class="pager">
+          <button id="page-prev">Назад</button>
+          <span id="page-info"></span>
+          <button id="page-next">Дальше</button>
+        </div>
+      </section>
+
+      <section id="accounts" aria-labelledby="accounts-title" hidden>
+        <div class="section-head">
+          <h2 id="accounts-title">Аккаунты Steam</h2>
+          <button id="sync-accounts">Обновить статусы ASF</button>
+        </div>
+        <div id="account-list" class="list"></div>
+        <details id="add-account">
+          <summary>+ Добавить Steam-аккаунт</summary>
+          <form id="account-form" class="form-grid">
+            <label>Имя бота
+              <input name="bot_name" required pattern="[A-Za-z0-9_\-]{1,32}" maxlength="32" autocomplete="off"
+                     aria-describedby="bot-hint">
+              <span id="bot-hint" class="hint">Латиница, цифры, _ и -, до 32 символов</span>
+            </label>
+            <label>Название в панели
+              <input name="display_name" required maxlength="100" autocomplete="off">
+            </label>
+            <label>Логин Steam
+              <input name="steam_login" required maxlength="64" autocomplete="off">
+            </label>
+            <label>Пароль Steam
+              <input name="steam_password" type="password" required maxlength="256" autocomplete="new-password"
+                     aria-describedby="password-hint">
+              <span id="password-hint" class="hint">Передаётся в ASF и не сохраняется в этой базе</span>
+            </label>
+            <label>Режим забора
+              <select name="claim_mode">
+                <option value="auto">Сразу (auto)</option>
+                <option value="confirm">После подтверждения (confirm)</option>
+                <option value="off">Выкл (off)</option>
+              </select>
+            </label>
+            <fieldset>
+              <legend>Что забирать</legend>
+              <label class="check"><input type="checkbox" name="claim_kinds" value="game" checked> game</label>
+              <label class="check"><input type="checkbox" name="claim_kinds" value="dlc"> dlc</label>
+              <label class="check"><input type="checkbox" name="claim_kinds" value="other"> other</label>
+            </fieldset>
+            <button class="primary">Добавить аккаунт</button>
+          </form>
+        </details>
+      </section>
+
+      <section id="system" aria-labelledby="system-title" hidden>
+        <div class="section-head">
+          <h2 id="system-title">Сканы и статистика</h2>
+          <button id="run-scan" class="primary">Запустить скан сейчас</button>
+        </div>
+        <ul id="health" class="health"></ul>
+        <h3>Статистика</h3>
+        <dl id="stats" class="stats"></dl>
+        <h3>Последние сканы</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Начало</th><th>Статус</th><th>Найдено</th><th>Ошибка</th></tr></thead>
+            <tbody id="scan-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

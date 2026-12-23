@@ -1,0 +1,198 @@
+{
+  "4680240": {
+    "success": true,
+    "data": {
+      "type": "dlc",
+      "name": "Train Sim World® 7: Metrolink Holiday Train Pack",
+      "steam_appid": 4680240,
+      "is_free": true,
+      "price_overview": {
+        "currency": "USD",
+        "initial": 599,
+        "final": 599,
+        "discount_percent": 100,
+        "initial_formatted": "$5.99",
+        "final_formatted": "Free"
+      },
+      "package_groups": [
+        {
+          "name": "default",
+          "title": "Buy Train Sim World® 7: Metrolink Holiday Train Pack",
+          "subs": [
+            {
+              "packageid": 1946142,
+              "percent_savings_text": "-100% ",
+              "percent_savings": 0,
+              "option_text": "Train Sim World® 7: Metrolink Holiday Train Pack Limited Free Promotional Package - Dec 2026 - <span class=\"discount_original_price\">$0.00</span> Free",
+              "option_description": "",
+              "can_get_free_license": "0",
+              "is_free_license": true,
+              "price_in_cents_with_discount": 0
+            },
+            {
+              "packageid": 1629116,
+              "percent_savings_text": " ",
+              "percent_savings": 0,
+              "option_text": "Train Sim World® 7: Metrolink Holiday Train Pack - $5.99",
+              "option_description": "",
+              "can_get_free_license": "0",
+              "is_free_license": false,
+              "price_in_cents_with_discount": 599
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "5557680": {
+    "success": true,
+    "data": {
+      "type": "dlc",
+      "name": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+      "steam_appid": 5557680,
+      "is_free": true,
+      "price_overview": {
+        "currency": "USD",
+        "initial": 699,
+        "final": 699,
+        "discount_percent": 100,
+        "initial_formatted": "$6.99",
+        "final_formatted": "Free"
+      },
+      "package_groups": [
+        {
+          "name": "default",
+          "title": "Buy Avatar Legends: The Fighting Game - Tagah Character Pack",
+          "subs": [
+            {
+              "packageid": 1999404,
+              "percent_savings_text": "-100% ",
+              "percent_savings": 0,
+              "option_text": "Avatar Legends: The Fighting Game - Tagah Character Pack Limited Free Promotional Package - Dec 2026 - <span class=\"discount_original_price\">$0.00</span> Free",
+              "option_description": "",
+              "can_get_free_license": "0",
+              "is_free_license": true,
+              "price_in_cents_with_discount": 0
+            },
+            {
+              "packageid": 1916457,
+              "percent_savings_text": " ",
+              "percent_savings": 0,
+              "option_text": "Avatar Legends: The Fighting Game - Tagah Character Pack - $6.99",
+              "option_description": "",
+              "can_get_free_license": "0",
+              "is_free_license": false,
+              "price_in_cents_with_discount": 699
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "1000010": {
+    "success": true,
+    "data": {
+      "type": "game",
+      "name": "Example Game",
+      "steam_appid": 1000010,
+      "is_free": false,
+      "price_overview": {
+        "currency": "USD",
+        "initial": 1999,
+        "final": 0,
+        "discount_percent": 100
+      },
+      "package_groups": [
+        {
+          "name": "default",
+          "title": "Buy Example Game",
+          "subs": [
+            {
+              "packageid": 777000,
+              "percent_savings": 0,
+              "is_free_license": false,
+              "price_in_cents_with_discount": 1999
+            },
+            {
+              "packageid": 777002,
+              "percent_savings": 100,
+              "is_free_license": false,
+              "price_in_cents_with_discount": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "1000020": {
+    "success": true,
+    "data": {
+      "type": "game",
+      "name": "Free Shooter",
+      "steam_appid": 1000020,
+      "is_free": true,
+      "package_groups": [
+        {
+          "name": "default",
+          "title": "Install Free Shooter",
+          "subs": [
+            {
+              "packageid": 666001,
+              "percent_savings": 0,
+              "is_free_license": true,
+              "price_in_cents_with_discount": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "1000030": {
+    "success": true,
+    "data": {
+      "type": "game",
+      "name": "Promo Without Price",
+      "steam_appid": 1000030,
+      "is_free": false,
+      "package_groups": [
+        {
+          "name": "default",
+          "title": "Buy Promo Without Price",
+          "subs": [
+            {
+              "packageid": 888001,
+              "percent_savings": 0,
+              "is_free_license": false,
+              "price_in_cents_with_discount": 0
+            },
+            {
+              "packageid": 888002,
+              "percent_savings": 0,
+              "is_free_license": true,
+              "price_in_cents_with_discount": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "1000040": {
+    "success": true,
+    "data": {
+      "type": "music",
+      "name": "Example Soundtrack",
+      "steam_appid": 1000040,
+      "is_free": false,
+      "price_overview": {
+        "currency": "USD",
+        "initial": 499,
+        "final": 0,
+        "discount_percent": 100
+      },
+      "package_groups": []
+    }
+  },
+  "1000050": {
+    "success": false
+  }
+}

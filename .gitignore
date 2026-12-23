@@ -1,0 +1,18 @@
+tz.md
+todo.md
+
+# секреты и данные ASF
+.env
+.env.*
+!.env.example
+asf/config/
+*.maFile
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+sales.csv
